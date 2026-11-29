@@ -125,7 +125,8 @@ function boot(mount){
 
   // ============ clickable labels ============
   const labels = shards.map((sh)=>{
-    const el = document.createElement("a");
+    return new Label(sh.text, sh.position);
+  })    const el = document.createElement("a");
     el.className = "world-label"; el.href = sh.href;
     el.innerHTML = `<span class="ld"></span>${sh.name}`;
     if(labelBox) labelBox.appendChild(el);
