@@ -926,7 +926,7 @@
 
       const item = document.createElement("button");
       item.className = "menu-item";
-      item.type = "button";
+      item.type = "button"; item.disabled = false;
       item.innerHTML = `<span>${app.glyph}</span> ${app.title}`;
       item.addEventListener("click", () => {
         startMenu.classList.remove("open");
