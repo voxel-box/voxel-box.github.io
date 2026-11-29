@@ -122,8 +122,7 @@ function initAmbient(){
       if(m.y<-.01){ m.y=1.01; m.x=Math.random(); }
       const y=(m.y*H - sc*.10*m.depth)%(H+40);
       ctx.globalAlpha=m.a*(0.7+Math.sin(t*1.4+m.ph)*0.3);
-      ctx.fillRect(m.x*W, y<-20?y+H+40:y, m.r, m.r);
-    });
+      ctx.fillRect(m.x*W, y<-20?y+H+40:y, m.r, m.r); ctx.globalAlpha=m.a*(0.7+Math.sin(t*1.4+m.ph)*0.3);    });
 
     ctx.lineWidth=1.4;
     shards.forEach((sh)=>{
