@@ -375,4 +375,4 @@ function initCookies(){
   bar.addEventListener("click",(e)=>{ const c=e.target?.dataset?.cookie; if(!c) return;
     try{localStorage.setItem("vb_cookie_consent",c);}catch{} bar.classList.remove("show"); setTimeout(()=>bar.remove(),300); });
 }
-function setYear(){ document.querySelectorAll("[data-year]").forEach((n)=>n.textContent=new Date().getFullYear()); }
+function setYear(){ document.querySelectorAll('[data-year]').forEach((n)=>n.textContent=new Date().getFullYear()); }
