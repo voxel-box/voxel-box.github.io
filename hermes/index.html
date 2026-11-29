@@ -885,12 +885,12 @@
       win.addEventListener("mousedown", () => focusWindow(win));
       win.querySelector('[data-act="close"]').addEventListener("click", () => {
         win.remove();
-        chip.remove();
         openWindows.delete(id);
       });
       win.querySelector('[data-act="min"]').addEventListener("click", () => {
         win.classList.add("minimized");
-        chip.classList.remove("active");
+      })
+            chip.classList.remove("active");
       });
 
       /* drag */
