@@ -233,7 +233,7 @@ function boot(mount){
   // capture=true catches scrolls no matter which element ends up the scroller
   document.addEventListener("scroll", update, { passive:true, capture:true });
   addEventListener("resize", ()=>{ cam.aspect=W()/H(); cam.updateProjectionMatrix(); renderer.setSize(W(),H()); update(); }, { passive:true });
-  if(!reduced) addEventListener("pointermove",(e)=>{ tx=(e.clientX/innerWidth-0.5); ty=(e.clientY/innerHeight-0.5); },{passive:true});
+  if(!reduced) addEventListener("pointermove",(e)=>{ tx=(e.clientX/innerWidth-0.5); ty=(e.clientY/clientHeight-0.5); },{passive:true});
 
   // chapter rail jumps
   dots.forEach((d,i)=>d.addEventListener("click",()=>{
