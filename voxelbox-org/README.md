@@ -1,13 +1,10 @@
-# voxelbox-org — source of the live voxelbox.org site
+# voxelbox-org — July 2026 site snapshot
 
-This directory is a **versioned copy of https://voxelbox.org**, captured from the live
-site on 2026-07-04 so the code is on GitHub where it can be reviewed, understood, and
-edited (by people or AI agents). Before this, the site's source only existed on its host.
-
-> **Important:** GitHub does NOT deploy this directory to voxelbox.org. The live domain
-> is hosted elsewhere (served behind Cloudflare). Edits made here must be uploaded to
-> that host to appear on the live site. Treat this copy as the working source; keep it
-> and the host in sync when publishing changes.
+This directory preserves the site captured on July 4, 2026. The copy is served at
+[the legacy Pages snapshot](https://voxel-box.github.io/voxelbox-org/).
+For changes to the [current VoxelBox site](https://voxelbox.org/), use
+[voxel-box/voxelbox.github.io](https://github.com/voxel-box/voxelbox.github.io)
+and that repository's release process.
 
 ## Structure
 
@@ -40,7 +37,7 @@ edited (by people or AI agents). Before this, the site's source only existed on 
 - Cache-busting query strings (`voxel.css?v=8`) and Cloudflare's email-protection
   script were stripped during capture; the contact email is JS-assembled at page load (bot-resistant)
   in `contact.html`.
-- voxelbox.org is the canonical source for the server lineup; the landing page and
-  Hermes OS at the root of this repo mirror it and must be kept in sync.
+- The snapshot preserves the server lineup from the capture. For current
+  availability, use the [current server list](https://voxelbox.org/servers).
 - Connection details (IPs/ports) are deliberately absent everywhere — join info
   lives in the Discord so it stays current and off the public record.

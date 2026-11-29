@@ -4,37 +4,33 @@ Instructions for AI coding agents (and new contributors) working on this reposit
 
 ## The one-paragraph mental model
 
-This is a **static GitHub Pages site with zero tooling**: no package.json, no build,
-no framework. Each page is one self-contained `.html` file containing its own CSS and
-vanilla JS. GitHub Pages serves the `main` branch at **https://voxel-box.github.io**,
-so merging to `main` deploys. There is nothing to install and nothing to compile —
-verify changes by opening the HTML file in a browser.
+This static GitHub Pages site preserves the original VoxelBox landing page and
+Hermes OS as self-contained HTML files. The July 2026 snapshot uses shared local
+assets. GitHub Pages serves the root of `main` at **https://voxel-box.github.io/**
+without a build step.
 
 ## Repository map
 
-- `index.html` — Voxelbox homepage. Sections: hero, `#servers` (7 server cards with
-  IPs), `#rules` (per-server rule cards), `#community`. Brand palette is defined in
+- `index.html` — original Voxelbox homepage. Sections: hero, `#servers` (seven historical
+  server cards), `#rules` (per-server rule cards), `#community`. Brand palette is defined in
   `:root` CSS variables (orange `#ff8a00` on dark greys).
 - `hermes/index.html` — **Hermes OS**, a browser desktop hub. Structure inside the file:
   1. **Theme engine** (top of `<style>`): one `:root[data-theme="…"]` block per theme.
   2. **Data** (top of `<script>`): `SERVERS`, `RULES`, `THEMES` constants.
   3. **App registry**: the `APPS` object — each key is an app.
   4. **Window manager**: `openApp()`, dragging, z-order, taskbar chips.
-- `voxelbox-org/` — versioned source of the live **https://voxelbox.org** site
-  (captured 2026-07-04). 26 pages sharing `voxel.css`/`voxel.js`, plus a Three.js
-  voxel-world scene (`voxel-world.js`, ES module — needs HTTP, not `file://`).
-  NOTE: this directory is NOT auto-deployed to voxelbox.org — that domain is hosted
-  elsewhere; edits here must be uploaded to its host. See `voxelbox-org/README.md`.
+- `voxelbox-org/` — historical snapshot captured on July 4, 2026, with shared
+  `voxel.css`/`voxel.js` and an HTTP-served Three.js scene. See `voxelbox-org/README.md`.
 - `README.md` — human-facing overview.
 
 ## Hard rules
 
 1. **Keep pages self-contained.** No CDNs, no external fonts/scripts/frameworks.
    Inline everything. This is deliberate — the site must work with zero dependencies.
-2. **Keep server data in sync.** Server names/tags/rules exist in BOTH `index.html`
-   (markup) and `hermes/index.html` (`SERVERS`/`RULES` constants). Change both.
-   The canonical, most current server lineup is the one on voxelbox.org
-   (`voxelbox-org/servers.html`).
+2. **Keep historical server data consistent.** When correcting names, tags, or
+   rules, update both `index.html` and the `SERVERS`/`RULES` constants in
+   `hermes/index.html`. For current availability, use
+   [voxelbox.org/servers](https://voxelbox.org/servers).
 3. **Never publish server addresses.** No IPs, ports, hostnames, or connection
    strings anywhere in this repo — join info lives in the Discord on purpose so it
    stays current and off the public record. Point people at
@@ -84,11 +80,13 @@ reload, windows open/close, terminal commands respond.
 
 ## Deployment
 
-- Work on a branch, open a PR to `main`, merge → GitHub Pages redeploys automatically.
-- Live URLs: https://voxel-box.github.io and https://voxel-box.github.io/hermes/
-- Note: the account also owns a repo named `voxelbox.github.io` (no hyphen). It is a
-  placeholder and does NOT serve the site — only `voxel-box.github.io` does. Don't
-  publish work there.
+- Work on a branch and obtain owner review on a PR to `main`. GitHub Pages publishes
+  automatically after merge.
+- Pages routes are [the original landing page](https://voxel-box.github.io/),
+  [Hermes OS](https://voxel-box.github.io/hermes/), and
+  [the July snapshot](https://voxel-box.github.io/voxelbox-org/).
+- The [current VoxelBox site](https://voxelbox.org/) is maintained in
+  [voxel-box/voxelbox.github.io](https://github.com/voxel-box/voxelbox.github.io).
 
 ## History / context for future sessions
 
