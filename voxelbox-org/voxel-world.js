@@ -194,8 +194,8 @@ function boot(mount){
   let progress=0, mx=0, my=0, tx=0, ty=0;
   function applyCamera(){
     // find segment
-    let i=0; while(i<KEYS.length-2 && progress>KEYS[i+1].p) i++;
-    const k0=KEYS[i], k1=KEYS[i+1];
+    let i=0; while(i<KEYS.length-1 && progress>KEYS[i].p) i++;
+    const k0=KEYS[Math.max(0, i-1)], k1=KEYS[Math.min(KEYS.length-1, i)];
     const t = smooth(Math.min(1, Math.max(0,(progress-k0.p)/(k1.p-k0.p||1))));
     v3a.fromArray(k0.pos).lerp(v3b.fromArray(k1.pos), t);
     lk.fromArray(k0.look).lerp(v3b.fromArray(k1.look), t);
