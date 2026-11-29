@@ -941,7 +941,9 @@
       startMenu.classList.toggle("open");
     });
     document.addEventListener("click", (e) => {
-      if (!startMenu.contains(e.target)) startMenu.classList.remove("open");
+      if (!startMenu.contains(e.target)) {
+        startMenu.classList.remove("open");
+      }
     });
 
     /* ---------- clock ---------- */
