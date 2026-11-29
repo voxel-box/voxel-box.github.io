@@ -101,6 +101,8 @@
     }
 
     body {
+      display: flex;
+      flex-direction: column;
       font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
       background: var(--desktop);
       color: var(--text);
@@ -164,9 +166,25 @@
     }
 
     /* ============ DESKTOP ============ */
+    .legacy-notice {
+      padding: 8px 16px;
+      background: var(--bg-1);
+      border-bottom: 1px solid var(--bg-3);
+      font-size: 0.875rem;
+      line-height: 1.4;
+      text-align: center;
+    }
+
+    .legacy-notice a {
+      color: inherit;
+      text-decoration: underline;
+    }
+
     #desktop {
-      position: fixed;
-      inset: 0 0 52px 0;
+      position: relative;
+      flex: 1;
+      min-height: 0;
+      margin-bottom: 52px;
       padding: 28px;
       display: grid;
       grid-auto-flow: column;
@@ -569,6 +587,10 @@
     <div class="boot-bar"><div></div></div>
   </div>
 
+  <p class="legacy-notice">
+    <strong>Historical site.</strong> Visit the <a href="https://voxelbox.org/">current VoxelBox site</a>
+    or see the <a href="https://voxelbox.org/servers">current server list</a>.
+  </p>
   <div id="desktop"></div>
 
   <div id="start-menu">
@@ -844,11 +866,11 @@
       win.className = "window";
       win.dataset.app = id;
       const maxW = Math.min(app.w, window.innerWidth - 24);
-      const maxH = Math.min(app.h, window.innerHeight - 90);
+      const maxH = Math.min(app.h, desktop.clientHeight - 38);
       win.style.width = maxW + "px";
       win.style.height = maxH + "px";
       win.style.left = Math.max(12, 90 + spawnOffset * 34) % Math.max(60, window.innerWidth - maxW) + "px";
-      win.style.top = Math.max(12, 50 + spawnOffset * 26) % Math.max(60, window.innerHeight - maxH - 60) + "px";
+      win.style.top = Math.max(12, 50 + spawnOffset * 26) % Math.max(60, desktop.clientHeight - maxH - 8) + "px";
       spawnOffset = (spawnOffset + 1) % 8;
 
       win.innerHTML = `
@@ -860,7 +882,7 @@
         </div>
         <div class="window-body">${app.render()}</div>`;
 
-      document.body.appendChild(win);
+      desktop.appendChild(win);
       openWindows.set(id, win);
       focusWindow(win);
       if (app.onOpen) app.onOpen(win.querySelector(".window-body"));
@@ -901,7 +923,7 @@
         const startY = e.clientY - win.offsetTop;
         const move = (ev) => {
           win.style.left = Math.min(Math.max(ev.clientX - startX, -maxW + 80), window.innerWidth - 40) + "px";
-          win.style.top = Math.min(Math.max(ev.clientY - startY, 0), window.innerHeight - 90) + "px";
+          win.style.top = Math.min(Math.max(ev.clientY - startY, 0), desktop.clientHeight - 38) + "px";
         };
         const up = () => {
           document.removeEventListener("pointermove", move);
