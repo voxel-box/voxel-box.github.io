@@ -873,13 +873,13 @@
         if (win.classList.contains("minimized")) {
           win.classList.remove("minimized");
           focusWindow(win);
-        } else if (win.style.zIndex == zTop) {
+        } else if (win.style.zIndex === zTop) {
           win.classList.add("minimized");
           chip.classList.remove("active");
         } else {
           focusWindow(win);
         }
-      });
+      }
       taskItems.appendChild(chip);
 
       win.addEventListener("mousedown", () => focusWindow(win));
