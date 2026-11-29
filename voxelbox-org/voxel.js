@@ -304,7 +304,7 @@ function initNewsFeed(){
       <span class="bot-time">${it.at?age(it.at):""}</span></div>`).join("");
   };
   getJSON(NEWS_URL).then(render).catch(()=>{ feed.innerHTML=`<div class="bot-line"><span class="muted">voxelbot offline — feed resumes shortly.</span></div>`; });
-  setInterval(()=>getJSON(NEWS_URL).then(render).catch(()=>{}),30000);
+  setInterval(()=>getJSON(NEWS_URL).then(render).catch(()=>{ feed.innerHTML=`<div class="bot-line"><span class="muted">voxelbot offline — feed resumes shortly.</span></div>`; });
 }
 
 function initFaq(){
