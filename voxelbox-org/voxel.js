@@ -249,11 +249,23 @@ function renderShell(){
 
 function initNav(){
   const t=document.querySelector(".nav-toggle");
-  if(t) t.addEventListener("click",()=>document.body.classList.toggle("nav-open"));
-  document.querySelectorAll(".nav-links a, .hud-nav a").forEach((a)=>a.addEventListener("click",()=>document.body.classList.remove("nav-open")));
-  document.querySelectorAll(".nav-group").forEach((g)=>{
-    g.querySelector(".nav-link")?.addEventListener("click",(e)=>{ if(innerWidth<=900){ e.preventDefault(); g.classList.toggle("is-open"); }});
-  });
+  const setOpen=(open)=>{
+    document.body.classList.toggle("nav-open",open);
+    t?.setAttribute("aria-expanded",String(open));
+  };
+  if(t){
+    setOpen(document.body.classList.contains("nav-open"));
+    t.addEventListener("click",()=>setOpen(!document.body.classList.contains("nav-open")));
+  }
+  document.querySelectorAll(".nav-links a, .hud-nav a").forEach((a)=>a.addEventListener("click",(e)=>{
+    const group=a.closest(".nav-group");
+    if(innerWidth<=900 && group?.querySelector(".nav-link")===a){
+      e.preventDefault();
+      group.classList.toggle("is-open");
+      return;
+    }
+    setOpen(false);
+  }));
 }
 
 function initReveal(){
